@@ -1,1 +1,1 @@
-Welcome to the artiq wiki!
+This wiki covers concepts in an general ARTIQ experiment and concepts that is special to our group, including pulse sequences and experiments. It also gives a tutorial of writing an ARTIQ experiment, and frequently encountered issues.
