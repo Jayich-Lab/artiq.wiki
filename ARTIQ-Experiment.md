@@ -59,3 +59,29 @@ Data from individual experiments are saved in corresponding HDF5 files, identifi
 When used with a repository to store experiments, in the dashboard experiment scheduler, only the committed changes run. All classes inheriting from `EnvExperiment` are discovered as experiments, with the exception of experiment classes starting with an underscore `_` (good technique to hide utility experiments not needed in the dashboard). Another way to run the experiment is to use `artiq_run file_name.py`. `artiq_run` uses the latest version saved, instead of the latest commit (double check whether this is correct).
 
 ## Our experiment structure
+
+### Misc/utility experiments
+
+We have a few utility experiments in `artiq_exps.experiments.misc`. These experiments are for special purposes and may not follow the experiment structure discussed here.
+
+### Base experiments
+
+We have a few base experiments that handles different layers of shared code.
+
+`artiq_exps.experiments.experiment.Experiment` is the lowest experiment level, inheriting from the `HasEnvironment` class. The `Experiment` class includes shared code for all experiments: It sets the parameter lists used by the experiment in the `build` function, and reads and saves the parameters in the `prepare` function. All experiments, including the experiments that don't need to access the ARTIQ hardware, should inherit from this class.
+
+`artiq_exps.experiments.ion_experiment.IonExperiment` is a base experiment that all experiments using the ARTIQ hardware. It defines `host_initialize` which should be called at the beginning of the `run` function. It also defines `kernel_initialize` which should be called at the beginning of the first kernel function called.
+
+`artiq_exps.experiments.enterprise_experiment.EnterpriseExperiment` is a base experiment for all enterprise experiments (similar base experiments should be written for other experiments). This should handle code specific for the enterprise experiments (trap voltages, etc.).
+
+A typical experiment should inherit from both `EnterpriseExperiment` (or equivalent class for other experiments) **and** `EnvExperiment`. `EnvExperiment` allows automatic experiment discovery in the dashboard.
+
+### Pulse sequences
+
+An experiment that uses the ARTIQ hardware has a corresponding pulse sequence defined. The pulse sequence defines the RTIO control code, and can have sub pulse sequences that nest under. All pulse sequences are based on the `artiq_exps.pulse_sequences.PulseSequence` class.
+
+An pulse sequence should define `required_parameters` and `required_subsequences` class attributes to declare the experiment parameters required. In the `__init__` function, there should be an `_get_parameters` function that calls `add_ttl_input_ch`, `add_ttl_output_ch`, `add_dds_ch` for all channels used. All pulse sequence parameters should be calculated to machine units in the host code if possible.
+
+### Parameters
+
+We use the LabRAD parameter vault for supplying parameters to the experiment. Parameters are read during the `prepare` stage in the experiment, and saved in an `artiq_exps.experiments.parameters.Parameters` object. The parameters are also saved in the HDF5 file.
