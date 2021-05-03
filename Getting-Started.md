@@ -23,7 +23,7 @@ ARTIQ provides `artiq_master` and `artiq_dashboard` which are commonly used.
 
 2. Run LabRAD manager, web manager, and node.
 
-3. Run `parameter_vault`, `artiq_control`, and `relay_server` servers in LabRAD.
+3. Run `parameter_vault`, `relay_server`, `drift_tracker_server`, and `artiq_control` servers in LabRAD.
 
 4. Run `artiq_dashboard` to run ARTIQ dashboard.
 
