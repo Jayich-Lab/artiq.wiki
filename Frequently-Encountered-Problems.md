@@ -51,4 +51,4 @@ Some other links about setup:
 
 * There are some errors that only shows in the core device log, but not in the artiq_master log, including sequence error, collisions, and busy error. See the documentation.
 
-* Empty array cannot be used in the kernel code, see https://github.com/m-labs/artiq/pull/1670.
+* Empty array cannot be used in the kernel code, see https://github.com/m-labs/artiq/issues/1669.
