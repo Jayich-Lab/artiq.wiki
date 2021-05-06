@@ -8,7 +8,7 @@ Useful links:
 * [Documentation for beta version](https://m-labs.hk/artiq/manual-beta/)
 * [Documentation for stable version](https://m-labs.hk/artiq/manual/)
 * [M-Labs Git](https://git.m-labs.hk/M-Labs/)
-* [Duke ARTIQ wiki](https://gitlab.com/duke-artiq/dax/-/wikis/ARTIQ/Core-device-hardware): Great source for ARTIQ knowledge.
+* [Duke ARTIQ wiki](https://gitlab.com/duke-artiq/dax/-/wikis/pages): Great source for ARTIQ knowledge.
 * [Bham ARTIQ examples](https://github.com/cnourshargh/Bham-ARTIQ-examples): A good source for starters.
 * [Haffner ARTIQ procedures](https://github.com/HaeffnerLab/artiq-work-lattice): Some good work of combining ARTIQ with LabRAD. Also check their fork of ARTIQ.
 * [ndscan](https://github.com/OxfordIonTrapGroup/ndscan): Oxford wrappers for ARTIQ experiments.
