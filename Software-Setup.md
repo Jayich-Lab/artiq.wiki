@@ -41,7 +41,7 @@ _(control only)_ Clone [`artiq_exps`](https://github.com/Jayich-Lab/artiq_exps) 
 _(control only)_ Make a new `artiq_master` folder in "C:\Users\scientist\code", and copy `device_db.py` file in this folder. The `device_db.py` should be provided by M-Labs (unless we purchase boards through a different supplier). Create `artiq_master.bat` with the below content, with `__ip_address__` replaced by the public (physics computing services) IP address of the control computer (no quotes around the IP address).
 
 ```bat
-activate code3 && artiq_master -g -r "C:\Users\scientist\\code\artiq_exps" --bind=__ip_address__
+activate code3 && artiq_master -g -r "C:\Users\scientist\code\artiq_exps" --bind=__ip_address__
 ```
 
 _(control only)_ Make `artiq_master.py` in "C:\Users\scientist\code\config". See [ARTIQ master config](https://github.com/Jayich-Lab/artiq/wiki/ARTIQ-Master-Config) for instructions. A data saving folder needs to be defined in this step. Recommended location for the data folder: "C:\Users\scientist\data\ `__computer_name__`_data", with `__computer_name__` replaced by the computer name (all lower case, and note the dash after `__computer_name__`). The data should be periodically copied to the Google Drive for backup.
