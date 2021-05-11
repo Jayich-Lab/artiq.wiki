@@ -16,27 +16,7 @@ When `prepare` is called, the experiment is scheduled in one of the pipelines. E
 
 In the `run` function, the experiment may talk with the hardware. All control of the hardware needs to happen as `@kernel` functions. Such kernel functions use "ARTIQ python", which is a subset of the python language. Check the manual for the syntax / keyword supported. Kernel functions may do remote process call (RPC),  `@rpc`, to run code from the host (computer). Such functions may return values from host to device, as long as the values are ARTIQ python compatible.
 
-Each time the host calls a kernel function, it would take time on the order of 1 to 10 seconds to compile the kernel code. Therefore, many lines of kernel code should be combined in a single `@kernel` function to improve the speed. For example,
-
-```python
-@kernel
-def kernel_all(self):
-    self.kernel_a()
-    self.kernel_b()
-    self.kernel_c()
-
-def run(self):
-    self.kernel_all()
-```
-
-is better than
-
-```python
-def run(self):
-    self.kernel_a()
-    self.kernel_b()
-    self.kernel_c()
-```
+Each time the host calls a kernel function, it would take time on the order of 1 to 10 seconds to compile the kernel code. Therefore, time critical loops should be done in the kernel rather than the host code.
 
 Also, the overhead with a RPC is typically much less than the compile time of a kernel function, so try to use RPCs instead of going back and forth between kernel and host code.
 
