@@ -15,13 +15,15 @@ The following code creates a new environment named `artiq` with ARTIQ with requi
 ```bat
 conda config --prepend channels https://conda.m-labs.hk/artiq-beta
 conda config --append channels conda-forge
-conda create -n code3 artiq
+conda create -n artiq python=3.8
+activate artiq
+conda install artiq
 ```
 
 To activate the environment, run
 
 ```bat
-activate code3
+activate artiq
 ```
 
 Install packages required by LabRAD in this environment too. `cd` to "C:\Users\scientist\code\pydux", and then run
@@ -41,7 +43,7 @@ _(control only)_ Clone [`artiq_exps`](https://github.com/Jayich-Lab/artiq_exps) 
 _(control only)_ Make a new `artiq_master` folder in "C:\Users\scientist\code", and copy `device_db.py` file in this folder. The `device_db.py` should be provided by M-Labs (unless we purchase boards through a different supplier). Create `artiq_master.bat` with the below content, with `__ip_address__` replaced by the public (physics computing services) IP address of the control computer (no quotes around the IP address).
 
 ```bat
-activate code3 && artiq_master -g -r "C:\Users\scientist\code\artiq_exps" --bind=__ip_address__
+activate artiq && artiq_master -g -r "C:\Users\scientist\code\artiq_exps" --bind=__ip_address__
 ```
 
 _(control only)_ Make `artiq_master.py` in "C:\Users\scientist\code\config". See [ARTIQ master config](https://github.com/Jayich-Lab/artiq/wiki/ARTIQ-Master-Config) for instructions. A data saving folder needs to be defined in this step. Recommended location for the data folder: "C:\Users\scientist\data\ `__computer_name__`_data", with `__computer_name__` replaced by the computer name (all lower case, and note the dash after `__computer_name__`). The data should be periodically copied to the Google Drive for backup.
