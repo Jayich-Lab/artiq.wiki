@@ -13,7 +13,7 @@ The ARTIQ documentation is likely the most helpful source (though not complete a
 
 ## Set up code infrastructure
 
-After making the connection to Kasli, the next step is to set up code infrastructure that supports ARTIQ. Follow [Software Setup](https://github.com/Jayich-Lab/artiq/wiki/Software-Setup).
+After [making the connection to Kasli](https://github.com/Jayich-Lab/artiq/wiki/Setup-a-new-Sinara-system), the next step is to set up code infrastructure that supports ARTIQ. Follow [Software Setup](https://github.com/Jayich-Lab/artiq/wiki/Software-Setup).
 
 ## Run ARTIQ control software
 
