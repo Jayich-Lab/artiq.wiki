@@ -62,6 +62,16 @@ def run(self):
 
 * `getattr` and `setattr` also don't work in the kernel.
 
+### Remote protocol call
+
+Remote protocol call (`@rpc`) can be used in the kernel to run host code. 
+
+* RPC return values must be of ARTIQ basic types (objects are not supported). To circumvent this issue, one can define a list of objects in the host code before calling the kernel, and the RPC function can find the index of the desired object in the list, and return the index instead.
+
+* If RPC returns a value, the return value type must be defined.
+
+* If RPC returns no value, it can be run with `async` flag. The kernel code does not wait for the function to finish in this case.
+
 ### List and array
 
 ARTIQ python supports lists and numpy arrays. However, there are a few limitations.
@@ -132,3 +142,26 @@ def run(self):
     self.data[0] = 1
     print(self.data) # the first element is 1
 ```
+
+### Tuple
+
+Tuple (artiq type: `TTuple`) is not explicitly supported in ARTIQ python, but often can be used. There are cases where tuples may have [bugs](https://github.com/m-labs/artiq/issues/1671), but mostly it should work fine. Example code:
+
+```python
+@rpc
+def get_values(self) -> TList(TTuple([TStr, TFloat])):
+    return self.cxn.server.get_values()  # must have at least one element
+
+@kernel
+def do_work(self, a, b):
+    ...
+
+@kernel
+def run(self):
+    values = self.get_values()
+    for value in values:
+        a, b = value
+        self.do_work(a, b)
+```
+
+* Tuple cannot be be unpacked with `*` in the kernel. Tuple also cannot be accessed by indices.
