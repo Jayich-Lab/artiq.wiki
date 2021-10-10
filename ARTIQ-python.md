@@ -165,3 +165,9 @@ def run(self):
 ```
 
 * Tuple cannot be be unpacked with `*` in the kernel. Tuple also cannot be accessed by indices.
+
+### Bugs
+
+* List element type changes upon entering kernel: https://forum.m-labs.hk/d/304-list-of-bool-changes-type-when-entering-kernel. A good amount of testing (manually, or automatically if possible) is probably the only way to catch those bugs. The bug is not even reproducible in a slightly different experiment. We originally found this problem in a more complicated experiment, and the type change error only occurs when the list enters the kernel for a second time (e.g., recovering from a pause).
+
+* Orders of elements in a tuple returned by RPC may matter: https://forum.m-labs.hk/d/305-rpc-returning-a-list-of-tuple-closes-the-core-connection
